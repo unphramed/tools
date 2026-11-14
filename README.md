@@ -374,3 +374,18 @@ marked `editable: false`; the editor independently validates each addition.
 The text table shows `SOURCE` relative to the selected project, including with
 `--project`. JSON retains absolute source paths for IDE navigation. Redirects and
 static-resource routes are outside the displayed PHP-controller inventory.
+
+## Read-only DI inspection
+
+Run `vendor/bin/unphramed-di inspect` to list application DI classes, compatible
+existing factories and related suggestions. Add `--json` for DI JSON v1 with
+`operation: "inspect"`; `generate` keeps its existing protocol. `--project DIR`
+selects another application. Inspection never applies changes or evaluates
+application bootstrap, constructors or Composer `autoload.files`.
+
+Each target identifies its actual class and file, configured application types,
+and suggestions linked through required constructor dependencies to existing
+factories. Suggestions include their analysis graph and any manual-configuration
+blockers. They are candidates for explicit selection, not automatically generated
+methods. Existing factory bodies remain opaque. The inventory covers types found
+in the main application's Composer source mappings, not every vendor type.

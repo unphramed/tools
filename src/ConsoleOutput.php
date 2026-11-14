@@ -77,6 +77,7 @@ final class ConsoleOutput
         self::table(["  COMMAND", "DESCRIPTION"], [
             ["  (no command)", "Suggest DI-linked additions and confirm a diff in a terminal"],
             ["  generate", "Preview explicit dependency factories for scripts and IDE clients"],
+            ["  inspect", "Read factories and related suggestions without changing files"],
         ], !$json);
         echo "\n", $heading("Examples:", "1"), "\n";
         echo "  vendor/bin/unphramed-di\n";
@@ -85,7 +86,7 @@ final class ConsoleOutput
         echo $heading("Options:", "1"), "\n";
         self::table(["  OPTION", "DESCRIPTION"], [
             ["  --project DIR", "Target another project"],
-            ["  --json", "Output JSON (generate only)"],
+            ["  --json", "Output JSON (generate or inspect)"],
             ["  --help", "Show this help"],
         ], !$json);
         echo "\n", $heading("Advanced options (generate only):", "1"), "\n";

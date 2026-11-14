@@ -8,6 +8,10 @@ final class DiCommand
 {
     public static function run(array $argv): int
     {
+        if (($argv[1] ?? "") === "inspect") {
+            return self::inspect($argv);
+        }
+
         $json = \in_array("--json", $argv, true);
         $root = \getcwd();
         $result = ["version" => 1, "operation" => "generate", "ok" => false, "graph" => [], "diagnostics" => [], "changes" => [], "preconditions" => [], "planSha256" => null, "message" => ""];
@@ -136,6 +140,54 @@ final class DiCommand
             if ($result["planSha256"]) {
                 echo "Plan SHA-256: " . $result["planSha256"] . "\n";
             }
+        }
+
+        return $result["ok"] ? 0 : 1;
+    }
+
+    private static function inspect(array $argv): int
+    {
+        $root = \getcwd();
+
+        try {
+            $seen = false;
+
+            for ($i = 2; $i < \count($argv); $i++) {
+                if ($argv[$i] === "--json") {
+                    continue;
+                }
+
+                if ($argv[$i] !== "--project" || $seen || !isset($argv[$i + 1])) {
+                    throw new \InvalidArgumentException("Use inspect [--project DIR] [--json].");
+                }
+
+                $seen = true;
+                $root = $argv[++$i];
+            }
+
+            $root = \realpath($root);
+
+            if ($root === false || !\is_dir($root)) {
+                throw new \InvalidArgumentException("Project directory unavailable.");
+            }
+
+            $result = DiInspector::inspect($root);
+        } catch (\Throwable $error) {
+            $result = ["version" => 1, "operation" => "inspect", "ok" => false, "targets" => [], "diagnostics" => [["file" => $root ?: \getcwd(), "line" => 1, "message" => $error->getMessage()]], "message" => "DI inspection failed."];
+        }
+
+        if (\in_array("--json", $argv, true)) {
+            echo \json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), "\n";
+        } else {
+            ConsoleOutput::diagnostics($result["diagnostics"]);
+
+            foreach ($result["targets"] as $target) {
+                echo $target["class"], " in ", $target["target"], "\n";
+                ConsoleOutput::table(["TYPE", "FACTORIES"], \array_map(static fn($factory) => [$factory["type"], \implode(", ", $factory["methods"])], $target["factories"]));
+                ConsoleOutput::table(["SUGGESTED TYPE", "STATUS"], \array_map(static fn($suggestion) => [$suggestion["type"], $suggestion["constructible"] ? "Ready to preview" : "Needs manual configuration"], $target["suggestions"]));
+            }
+
+            echo $result["message"], "\n";
         }
 
         return $result["ok"] ? 0 : 1;
