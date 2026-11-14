@@ -69,6 +69,12 @@ final class RoutesCommand
         // Keep redirects internally for collision checks, but expose only PHP dispatch.
         $result["routes"] = \array_values(\array_filter($result["routes"], static fn($route) => $route["kind"] === "endpoint"));
 
+        foreach ($result["routes"] as &$route) {
+            $route["displayPath"] = RouteDisplay::path($route["path"]);
+        }
+
+        unset($route);
+
         if ($json) {
             echo \json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), "\n";
             return;
@@ -97,7 +103,7 @@ final class RoutesCommand
 
                 $rows[] = [
                     $route["methods"] ? \implode(", ", $route["methods"]) : "*",
-                    $route["path"],
+                    $route["displayPath"],
                     $route["endpoint"],
                     $source . ":" . $route["line"],
                 ];
