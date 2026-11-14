@@ -81,7 +81,7 @@ final class NginxRoutes
             }
 
             foreach ($groups as $endpoint => $methods) {
-                $routes[] = ["file" => $file, "line" => $location["node"]["line"], "offset" => $location["node"]["start"], "kind" => "endpoint", "path" => $location["path"], "methods" => $methods, "endpoint" => $endpoint, "schema" => $location["schema"] ?? null, "parameters" => $location["parameters"], "parameter" => $location["parameters"][0]["name"] ?? null];
+                $routes[] = ["pattern" => $location["pattern"] ?? $location["path"], "conditions" => $location["conditions"] ?? [], "editable" => true, "file" => $file, "line" => $location["node"]["line"], "offset" => $location["node"]["start"], "kind" => "endpoint", "path" => $location["path"], "methods" => $methods, "endpoint" => $endpoint, "schema" => $location["schema"] ?? null, "parameters" => $location["parameters"], "parameter" => $location["parameters"][0]["name"] ?? null];
             }
         }
 

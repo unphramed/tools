@@ -211,6 +211,7 @@ final class ApacheRoutes
 
                     $location = RewriteRoutes::read($root, ["args" => $translated, "children" => null] + RewriteRoutes::schema($source, $node), $plannedEndpoints);
                     $location["node"] = $node;
+                    $location["conditions"] = \array_map(static fn($condition) => \implode(" ", $condition["args"]), $pending);
                     $location["apacheDirect"] = $redirect === null && $flags !== [];
 
                     if ($redirect !== null) {
