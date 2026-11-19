@@ -37,7 +37,7 @@ JSON protocol versions (routes v2 and DI v1) are independent of the package vers
 ## Commands and prerequisites
 
 The installed `vendor/bin/unphramed-routes` targets the current directory or explicit
-`--project DIR`. PHP 8.5 with ctype/posix is required. The application supplies
+`--project DIR`. PHP 8.3–8.6 with ctype/posix is required. The application supplies
 `config/nginx.conf`, `config/apache.conf`, or both, and its PHP targets. The routing fragment contains server rewrites and optional locations,
 server-level direct-script guards and a fallback, included inside an environment-owned
 virtual host. The CLI parses this supported syntax and lints endpoints; it needs no

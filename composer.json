@@ -3,11 +3,11 @@
     "description": "Development-only tools for explicit native routing and PHP dependency assembly.",
     "type": "library",
     "require": {
-        "php": ">=8.5",
+        "php": "^8.3",
         "ext-ctype": "*",
         "ext-posix": "*",
         "composer-runtime-api": "^2.2",
-        "nikic/php-parser": "^5.7"
+        "nikic/php-parser": "^5.9"
     },
     "autoload": {
         "psr-4": {
