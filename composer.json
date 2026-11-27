@@ -2,6 +2,7 @@
     "name": "unphramed/tools",
     "description": "Development-only tools for explicit native routing and PHP dependency assembly.",
     "type": "library",
+    "license": "MIT",
     "require": {
         "php": "^8.3",
         "ext-ctype": "*",

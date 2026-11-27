@@ -389,3 +389,7 @@ factories. Suggestions include their analysis graph and any manual-configuration
 blockers. They are candidates for explicit selection, not automatically generated
 methods. Existing factory bodies remain opaque. The inventory covers types found
 in the main application's Composer source mappings, not every vendor type.
+
+## License
+
+[MIT](LICENSE).
